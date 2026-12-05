@@ -490,8 +490,8 @@ select {
   margin: 0 0 18px;
   font-family: var(--font-serif);
   font-weight: 800;
-  font-size: clamp(1.9rem, 3.25vw, 2.75rem);
-  line-height: 1.32;
+  font-size: clamp(1.65rem, 2.6vw, 2.28rem);
+  line-height: 1.35;
   letter-spacing: 0.02em;
   color: var(--ink-primary);
 }
