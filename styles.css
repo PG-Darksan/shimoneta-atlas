@@ -2495,18 +2495,29 @@ select {
   }
 
   .brand {
-    gap: 7px;
+    gap: 6px;
+    flex-shrink: 1;
     min-width: 0;
+    overflow: hidden;
   }
 
   .brand-seal {
-    width: 30px;
-    height: 30px;
-    font-size: 16px;
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+  }
+
+  .brand-text {
+    min-width: 0;
+    overflow: hidden;
   }
 
   .brand-title {
-    font-size: 15px;
+    font-size: 13.5px;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .brand-sub {

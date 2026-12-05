@@ -1,5 +1,5 @@
 /* ==========================================================================
-   下ネタ大百科（SHIMONETA ATLAS）— インタラクティブ機能モジュール
+   下ネタ・エロ用語大百科（SHIMONETA ATLAS）— インタラクティブ機能モジュール
    ========================================================================== */
 
 (function () {
@@ -23,17 +23,17 @@
     filteredIds: DATA.entries.map((e) => e.id),
     activeModalId: null,
     lastTriggerEl: null,
-    labTab: "double",
-    dialogueScenarioIdx: 0,
-    dialogueStep: 1,
+    labTab: "myth",
+    mythIdx: 0,
+    avGapIdx: 0,
+    etymIdx: 0,
     treadmillIdx: 0,
-    curveTaboo: 58,
-    curveSafety: 82,
-    vectorMode: "self",
+    curveTaboo: 56,
+    curveSafety: 84,
     tpo: {
       partner: "friend",
       place: "private",
-      genre: "wordplay",
+      genre: "trivia",
       style: "subtle"
     },
     quiz: {
@@ -293,8 +293,8 @@
     if (list.length === 0) {
       grid.innerHTML = `
         <div class="empty-state">
-          <h3>一致する項目が見つかりませんでした</h3>
-          <p>検索キーワードを変えるか、絞り込み条件をリセットして全54項目をご覧ください。</p>
+          <h3>一致する用語・項目が見つかりませんでした</h3>
+          <p>検索キーワードを変えるか、絞り込み条件をリセットして全${DATA.entries.length}項目をご覧ください。</p>
           <button type="button" class="btn btn-secondary" id="empty-reset-btn">絞り込みをリセット</button>
         </div>
       `;
@@ -472,7 +472,6 @@
       });
     }
 
-    // Prev / Next state
     const list = state.filteredIds.includes(entryId)
       ? state.filteredIds
       : DATA.entries.map((e) => e.id);
@@ -551,7 +550,6 @@
       }
     });
 
-    // Deep link check
     const hash = window.location.hash.replace(/^#/, "");
     if (hash && ENTRY_MAP[hash]) {
       openModal(hash);
@@ -559,34 +557,34 @@
   }
 
   /* ------------------------------------------------------------------------
-     Structure Analyzer Lab (5 Interactive Humor Engines)
+     Sexology & Etymology Interactive Lab (5 Tabs)
      ------------------------------------------------------------------------ */
   const TREADMILL_EXAMPLES = [
     {
-      label: "例1：トイレの呼称進化",
+      label: "例1：アンダーヘアの呼称",
       steps: [
-        { num: "STEP 1", title: "直接語（旧来の表現）", desc: "「厠（かわや）」「便所」など機能そのものを指す言葉が一般的だった時代。" },
-        { num: "STEP 2", title: "上品な婉曲語の誕生", desc: "直接表現を避けるため「手洗い」「化粧室」「WC」「トイレ（元は仏語で化粧台）」を導入。" },
-        { num: "STEP 3", title: "意味の定着・タブー化", desc: "広く使われるうちに「トイレ」自体が直接的な連想を帯び始める（トレッドミル回転）。" },
-        { num: "STEP 4", title: "さらなる新表現へ", desc: "商業施設や登山界で「レストルーム」「パウダールーム」「お花摘み」等へ再進化。" }
+        { num: "STEP 1", title: "戦後の麻雀比喩スラング", desc: "無地牌の「白板（パイパン）」から俗語が誕生し、成人向け領域で広まる。" },
+        { num: "STEP 2", title: "俗語イメージの固定化", desc: "語自体が強いアダルト連想を帯び、日常や美容の場では口にしにくくなる。" },
+        { num: "STEP 3", title: "クリーンな美容用語へ刷新", desc: "医療・エステ分野で衛生を意味する「ハイジニーナ」「VIO脱毛」が普及。" },
+        { num: "STEP 4", title: "介護・一般教養へ定着", desc: "将来の介護負担軽減（介護脱毛）という実用文脈で全世代に受け入れられる。" }
       ]
     },
     {
-      label: "例2：テレビ・ネットの伏せ語",
+      label: "例2：トイレ・排泄の言い換え",
       steps: [
-        { num: "STEP 1", title: "直接的な俗語・NG語", desc: "地上波や配信プラットフォームでそのまま発声しにくい言葉が存在する。" },
-        { num: "STEP 2", title: "ポップな隠語・伏せ語化", desc: "昭和の「チョメチョメ」や現代配信の「アルゴスピーク（言い換え造語）」が発明される。" },
-        { num: "STEP 3", title: "一般浸透と意味の固定", desc: "視聴者全員が元語を瞬時に連想できるようになり、隠語自体がきわどい意味を帯びる。" },
-        { num: "STEP 4", title: "次世代スラングへの更新", desc: "規制アルゴリズムや世代交代に合わせ、新しい比喩やメタ表現へ次々と移行する。" }
+        { num: "STEP 1", title: "直接語（便所・厠）", desc: "機能そのものを指す言葉が日常的に使われていた時代。" },
+        { num: "STEP 2", title: "上品な借用語の導入", desc: "仏語で化粧台を意味する「トイレ」や「化粧室」「WC」へ言い換える。" },
+        { num: "STEP 3", title: "新語にもタブー感が追いつく", desc: "使い続けるうちに「トイレ」自体が直接的な連想を帯びる（トレッドミル回転）。" },
+        { num: "STEP 4", title: "さらなる更新", desc: "「レストルーム」「パウダールーム」「お花摘み（登山）」等へ再進化。" }
       ]
     },
     {
-      label: "例3：恋愛段階の暗号",
+      label: "例3：配信・SNSのアルゴスピーク",
       steps: [
-        { num: "STEP 1", title: "思春期の言いにくさ", desc: "恋愛の進展を直接の言葉で口にするのは気恥ずかしく、仲間内の暗号が求められる。" },
-        { num: "STEP 2", title: "順序体系へのマッピング", desc: "日本では「A・B・C」、英語圏では野球の「1st / 2nd / 3rd base」へ置き換える。" },
-        { num: "STEP 3", title: "メディア定着とパロディ化", desc: "青春漫画や映画で定番化し、大人世代には懐かしいレトロ語彙へと変化する。" },
-        { num: "STEP 4", title: "現代的な表現へ移行", desc: "現代では「距離感」「価値観」など、よりフラットで尊重を重んじる語彙が主流に。" }
+        { num: "STEP 1", title: "直接的な性用語・俗語", desc: "YouTubeやSNSの自動審査で広告制限（黄ドル）や表示制限にかかりやすい語。" },
+        { num: "STEP 2", title: "新世代の暗号・造語化", desc: "英語圏の seggs / spicy、日本の「大人の運動会」「薄い本」などが流行。" },
+        { num: "STEP 3", title: "AI・一般層への浸透", desc: "言葉の意味が広く知られるにつれ、アルゴリズム側も次第に学習する。" },
+        { num: "STEP 4", title: "次世代スラングへ更新", desc: "規制と言葉遊びのいたちごっこが永遠に続いていく。" }
       ]
     }
   ];
@@ -601,225 +599,133 @@
       t.setAttribute("aria-selected", String(active));
     });
 
-    if (state.labTab === "double") {
+    if (state.labTab === "myth") {
+      const item = DATA.mythFacts[state.mythIdx];
       body.innerHTML = `
         <div class="lab-grid">
           <div class="lab-copy">
-            <h3>二義性エンジン ＆ オブラート度スライダー</h3>
+            <h3>俗説 vs 性科学ファクトチェック</h3>
             <p>
-              同じテーマでも「どれだけ直接言わずに包むか（オブラート度）」によって、単なる野暮な発言になるか、知的で粋なユーモアになるかが劇的に変わります。
+              Gスポット・潮吹き・オーラル感染・早漏基準・処女膜など、ネットや口コミで最も誤解されやすい5大テーマを医学・性科学のエビデンスで検証します。
             </p>
-            <div class="lab-formula-box">
-              <strong>COMEDY EQUATION</strong>
-              笑いの品格 ＝（表の健全な文脈 × 裏の連想スピード）÷ 露骨さ
+            <div class="dialogue-controls">
+              ${DATA.mythFacts
+                .map(
+                  (m, i) =>
+                    `<button type="button" class="filter-pill${i === state.mythIdx ? " is-active" : ""}" data-myth-idx="${i}">${i + 1}. ${escapeHtml(m.title.split("？")[0].slice(0, 14))}…</button>`
+                )
+                .join("")}
             </div>
-            <p>
-              右のスライダーを動かして、表現の「オブラート度（婉曲レベル）」を 0〜100 で調整してみてください。江戸落語の「粋」がどこにあるか体感できます。
-            </p>
+            <div class="lab-formula-box">
+              <strong>THEME</strong>
+              ${escapeHtml(item.title)}
+            </div>
           </div>
 
           <div class="lab-stage">
-            <div class="slider-row">
-              <div class="slider-label-line">
-                <label for="subtlety-slider">オブラート度（婉曲・機知レベル）</label>
-                <span class="tabular" id="subtlety-val">72%</span>
+            <div class="vector-compare">
+              <div class="vector-box">
+                <h4 style="color:var(--accent-shu);">✕ よくある俗説・誤解</h4>
+                <p style="margin:0;font-size:13.5px;color:var(--ink-secondary);line-height:1.75;">${escapeHtml(item.myth)}</p>
               </div>
-              <input type="range" id="subtlety-slider" class="lab-range" min="0" max="100" value="72" />
-            </div>
-
-            <div class="spectrum-preview">
-              <p class="spectrum-quote" id="subtlety-quote"></p>
-              <p class="spectrum-verdict" id="subtlety-verdict"></p>
-            </div>
-
-            <div class="mini-metrics">
-              <div class="mini-metric">
-                <span class="mini-metric-val" id="m-wit">--</span>
-                <span class="mini-metric-lbl">機知・粋スコア</span>
-              </div>
-              <div class="mini-metric">
-                <span class="mini-metric-val" id="m-safe">--</span>
-                <span class="mini-metric-lbl">TPO安全度</span>
-              </div>
-              <div class="mini-metric">
-                <span class="mini-metric-val" id="m-laugh">--</span>
-                <span class="mini-metric-lbl">笑い成立度</span>
+              <div class="vector-box">
+                <h4 style="color:var(--accent-pine);">◎ 医学・性科学のファクト</h4>
+                <p style="margin:0;font-size:13.5px;color:var(--ink-secondary);line-height:1.75;">${escapeHtml(item.fact)}</p>
               </div>
             </div>
           </div>
         </div>
       `;
 
-      const slider = document.getElementById("subtlety-slider");
-      function updateSubtlety() {
-        const v = Number(slider.value);
-        document.getElementById("subtlety-val").textContent = `${v}%`;
-        let quote = "";
-        let verdict = "";
-        let wit = 0;
-        let safe = 0;
-        let laugh = 0;
-
-        if (v < 25) {
-          quote = "状態：ド直球・オブラートゼロの直接発言";
-          verdict = "ひねりが一切ないため「機知の笑い」が起きず、相手の警戒心や不快感（ドン引き・ハラスメントリスク）だけが急上昇する危険帯。";
-          wit = Math.round(10 + v * 0.6);
-          safe = Math.round(8 + v * 0.5);
-          laugh = Math.round(15 + v * 0.7);
-        } else if (v < 55) {
-          quote = "状態：やや強引なダジャレ・匂わせ発言";
-          verdict = "意味はすぐ伝わるが、やや露骨さが残る「深夜ラジオ〜気心の知れた仲間向け」ゾーン。TPOを誤るとスベりやすい。";
-          wit = Math.round(35 + (v - 25) * 1.3);
-          safe = Math.round(30 + (v - 25) * 1.1);
-          laugh = Math.round(45 + (v - 25) * 1.1);
-        } else if (v <= 85) {
-          quote = "状態：黄金帯「粋なダブルミーニング／江戸落語の領域」";
-          verdict = "表面上は100%健全な文章なのに、気づいた人だけが思わずニヤリとする理想ゾーン。逃げ道（健全な意味）があるため品位と笑いが両立します。";
-          wit = Math.round(88 + Math.sin(((v - 55) / 30) * Math.PI) * 10);
-          safe = Math.round(74 + (v - 55) * 0.6);
-          laugh = Math.round(86 + Math.sin(((v - 55) / 30) * Math.PI) * 11);
-        } else {
-          quote = "状態：婉曲しすぎて「ただの真面目な文章」化";
-          verdict = "安全性は満点ですが、裏の意味に誰も気づけないため笑いのトリガーが発火しません。解説を始めると途端に野暮になるゾーン。";
-          wit = Math.round(70 - (v - 85) * 2.2);
-          safe = 99;
-          laugh = Math.round(60 - (v - 85) * 3);
-        }
-
-        document.getElementById("subtlety-quote").textContent = quote;
-        document.getElementById("subtlety-verdict").textContent = verdict;
-        document.getElementById("m-wit").textContent = `${wit}点`;
-        document.getElementById("m-safe").textContent = `${safe}点`;
-        document.getElementById("m-laugh").textContent = `${laugh}点`;
-      }
-      slider.addEventListener("input", updateSubtlety);
-      updateSubtlety();
+      body.querySelectorAll("[data-myth-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.mythIdx = Number(btn.getAttribute("data-myth-idx"));
+          renderLab();
+        });
+      });
       return;
     }
 
-    if (state.labTab === "dialogue") {
-      const sc = DATA.dialogueScenarios[state.dialogueScenarioIdx];
-      const visibleLines = sc.lines.slice(0, state.dialogueStep);
-      const currentNote = sc.lines[state.dialogueStep - 1].note;
-
+    if (state.labTab === "avgap") {
+      const g = DATA.avGapItems[state.avGapIdx];
       body.innerHTML = `
         <div class="lab-grid">
           <div class="lab-copy">
-            <h3>すれ違い構文シミュレーター</h3>
+            <h3>AV・創作演出 vs 現実の性（ギャップ比較）</h3>
             <p>
-              Aさんは100%健全な日常トピックを話しているのに、主語の省略によってBさんの脳内では別のストーリーが進行する「アンビギュアス・ダイアログ」の構造を1行ずつ体験できます。
+              成人向け映像や漫画は「カメラや画面に映えるエンターテインメント演出」であり、そのまま現実の教科書にするとすれ違いや痛みの原因になります。5つの決定的な違いを比較できます。
             </p>
             <div class="dialogue-controls">
-              ${DATA.dialogueScenarios
+              ${DATA.avGapItems
                 .map(
-                  (s, i) =>
-                    `<button type="button" class="filter-pill${i === state.dialogueScenarioIdx ? " is-active" : ""}" data-sc-idx="${i}">${escapeHtml(s.title)}</button>`
+                  (it, i) =>
+                    `<button type="button" class="filter-pill${i === state.avGapIdx ? " is-active" : ""}" data-gap-idx="${i}">${escapeHtml(it.topic)}</button>`
                 )
                 .join("")}
             </div>
             <div class="lab-formula-box">
-              <strong>STRUCTURAL COMMENTARY（ステップ ${state.dialogueStep} / ${sc.lines.length}）</strong>
-              ${escapeHtml(currentNote)}
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary" id="dlg-next-btn"${state.dialogueStep >= sc.lines.length ? " disabled" : ""}>次のセリフへ →</button>
-              <button type="button" class="btn btn-secondary" id="dlg-reset-btn">最初から見る</button>
+              <strong>MEDIA LITERACY</strong>
+              アクション映画で運転技術を学ばないのと同じように、フィクション演出と現実のケアは切り分けて理解するのが大人の教養です。
             </div>
           </div>
 
           <div class="lab-stage">
             <div class="dialogue-row">
               <div class="dialogue-col">
-                <div class="dialogue-col-head">話し手Aの頭の中：${escapeHtml(sc.speakerATopic)}</div>
-                ${visibleLines
-                  .map(
-                    (ln, i) =>
-                      `<div class="dialogue-bubble${i === visibleLines.length - 1 ? " is-current" : ""}">${escapeHtml(ln.a)}</div>`
-                  )
-                  .join("")}
+                <div class="dialogue-col-head is-b">AV・フィクションの演出</div>
+                <div class="dialogue-bubble is-current">${escapeHtml(g.av)}</div>
               </div>
               <div class="dialogue-col">
-                <div class="dialogue-col-head is-b">聞き手Bの勘違い：${escapeHtml(sc.speakerBAssumed)}</div>
-                ${visibleLines
-                  .map(
-                    (ln, i) =>
-                      `<div class="dialogue-bubble${i === visibleLines.length - 1 ? " is-current" : ""}">${escapeHtml(ln.b)}</div>`
-                  )
-                  .join("")}
+                <div class="dialogue-col-head">現実の性科学・ヘルスケア</div>
+                <div class="dialogue-bubble">${escapeHtml(g.reality)}</div>
               </div>
             </div>
           </div>
         </div>
       `;
 
-      body.querySelectorAll("[data-sc-idx]").forEach((btn) => {
+      body.querySelectorAll("[data-gap-idx]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          state.dialogueScenarioIdx = Number(btn.getAttribute("data-sc-idx"));
-          state.dialogueStep = 1;
+          state.avGapIdx = Number(btn.getAttribute("data-gap-idx"));
           renderLab();
         });
       });
-      const nextBtn = document.getElementById("dlg-next-btn");
-      const resetBtn = document.getElementById("dlg-reset-btn");
-      if (nextBtn) {
-        nextBtn.addEventListener("click", () => {
-          if (state.dialogueStep < sc.lines.length) {
-            state.dialogueStep += 1;
-            renderLab();
-          }
-        });
-      }
-      if (resetBtn) {
-        resetBtn.addEventListener("click", () => {
-          state.dialogueStep = 1;
-          renderLab();
-        });
-      }
       return;
     }
 
-    if (state.labTab === "treadmill") {
-      const ex = TREADMILL_EXAMPLES[state.treadmillIdx];
+    if (state.labTab === "etymology") {
+      const node = DATA.etymologyNodes[state.etymIdx];
       body.innerHTML = `
         <div class="lab-grid">
           <div class="lab-copy">
-            <h3>婉曲語のトレッドミル（言い換え進化ループ）</h3>
+            <h3>エロ用語・性用語の語源ルーツ解剖</h3>
             <p>
-              言語学で「なぜトイレや恋愛に関する言い換え表現ばかり歴史上こんなに増え続けるのか？」を説明する法則です。上品な言葉に置き換えても、使ううちに元の連想が追いつき、再び新語が必要になります。
+              普段なんとなく耳にする言葉も、ルーツを辿ると古代ラテン語・旧約聖書・欧州の文豪・麻雀牌・日本の寄席文化など驚くほど豊かな歴史が見えてきます。
             </p>
             <div class="dialogue-controls">
-              ${TREADMILL_EXAMPLES.map(
-                (item, i) =>
-                  `<button type="button" class="filter-pill${i === state.treadmillIdx ? " is-active" : ""}" data-tm-idx="${i}">${escapeHtml(item.label)}</button>`
-              ).join("")}
-            </div>
-            <div class="lab-formula-box">
-              <strong>LINGUISTIC PRINCIPLE</strong>
-              言葉の響きを変えても「指し示す対象のタブー感」は消えないため、時代ごとに婉曲表現が更新され続けます。
-            </div>
-          </div>
-
-          <div class="lab-stage">
-            <div class="treadmill-steps">
-              ${ex.steps
+              ${DATA.etymologyNodes
                 .map(
-                  (st) => `
-                  <div class="treadmill-step">
-                    <span class="treadmill-step-num">${escapeHtml(st.num)}</span>
-                    <h4>${escapeHtml(st.title)}</h4>
-                    <p>${escapeHtml(st.desc)}</p>
-                  </div>
-                `
+                  (n, i) =>
+                    `<button type="button" class="filter-pill${i === state.etymIdx ? " is-active" : ""}" data-etym-idx="${i}">${escapeHtml(n.term)}</button>`
                 )
                 .join("")}
             </div>
           </div>
+
+          <div class="lab-stage">
+            <div class="spectrum-preview">
+              <span class="level-badge level-academic" style="margin-bottom:8px;">${escapeHtml(node.lang)}</span>
+              <p class="spectrum-quote">${escapeHtml(node.term)}</p>
+              <p class="spectrum-verdict" style="margin-bottom:10px;"><strong>語源：</strong>${escapeHtml(node.origin)}</p>
+              <p class="spectrum-verdict"><strong>文化的背景：</strong>${escapeHtml(node.note)}</p>
+            </div>
+          </div>
         </div>
       `;
 
-      body.querySelectorAll("[data-tm-idx]").forEach((btn) => {
+      body.querySelectorAll("[data-etym-idx]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          state.treadmillIdx = Number(btn.getAttribute("data-tm-idx"));
+          state.etymIdx = Number(btn.getAttribute("data-etym-idx"));
           renderLab();
         });
       });
@@ -830,20 +736,20 @@
       body.innerHTML = `
         <div class="lab-grid">
           <div class="lab-copy">
-            <h3>良性違反マップ（笑いとドン引きの境界線）</h3>
+            <h3>良性違反・TPOマップ（教養・笑い・ハラスメントの境界）</h3>
             <p>
-              心理学の「良性違反理論（Benign Violation Theory）」では、<strong>タブーによる緊張（違反度）</strong>と<strong>場の安心感・同意（良性度）</strong>の2軸が交差する領域でのみ心地よい笑いが生まれます。
+              性や下ネタの話題は<strong>ディープさ（タブー度）</strong>と<strong>場の同意・親密さ（安全性）</strong>の2軸によって、「学び・親密な笑い」になるか「セクハラ・ドン引き」になるかが決まります。
             </p>
             <div class="slider-row">
               <div class="slider-label-line">
-                <label for="curve-taboo">タブー・際どさ（違反度）</label>
+                <label for="curve-taboo">話題のディープさ（タブー度）</label>
                 <span class="tabular" id="curve-taboo-val">${state.curveTaboo}</span>
               </div>
               <input type="range" id="curve-taboo" class="lab-range" min="5" max="95" value="${state.curveTaboo}" />
             </div>
             <div class="slider-row">
               <div class="slider-label-line">
-                <label for="curve-safety">関係性・場の安心感（良性度）</label>
+                <label for="curve-safety">関係性・同意・場の安心感</label>
                 <span class="tabular" id="curve-safety-val">${state.curveSafety}</span>
               </div>
               <input type="range" id="curve-safety" class="lab-range" min="5" max="95" value="${state.curveSafety}" />
@@ -853,20 +759,15 @@
 
           <div class="lab-stage">
             <div class="curve-svg-wrap">
-              <svg class="curve-svg" viewBox="0 0 360 240" role="img" aria-label="良性違反マップ（横軸：タブー度、縦軸：場の安心感）">
+              <svg class="curve-svg" viewBox="0 0 360 240" role="img" aria-label="良性違反マップ（横軸：ディープさ、縦軸：場の同意・安心感）">
                 <rect x="44" y="16" width="296" height="184" rx="6" fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
-                <!-- Sweet spot ellipse -->
-                <ellipse cx="205" cy="72" rx="76" ry="44" fill="var(--accent-pine-soft)" stroke="var(--accent-pine)" stroke-dasharray="4 3" />
-                <text x="205" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-pine)">笑いのスイートスポット</text>
-                <!-- Danger zone -->
-                <rect x="195" y="130" width="140" height="64" rx="5" fill="var(--accent-shu-soft)" />
-                <text x="265" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-shu)">不快・ドン引き危険帯</text>
-                <!-- Boring zone -->
-                <text x="95" y="108" text-anchor="middle" font-size="11" fill="var(--ink-muted)">穏やか・日常会話</text>
-                <!-- Axes labels -->
-                <text x="192" y="226" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">タブー度・際どさ（違反） →</text>
-                <text x="16" y="112" text-anchor="middle" font-size="11" fill="var(--ink-secondary)" transform="rotate(-90 16 112)">場の安心感（良性） →</text>
-                <!-- Dynamic dot -->
+                <ellipse cx="210" cy="68" rx="80" ry="42" fill="var(--accent-pine-soft)" stroke="var(--accent-pine)" stroke-dasharray="4 3" />
+                <text x="210" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-pine)">同意ある親密・笑い圏</text>
+                <rect x="192" y="130" width="144" height="64" rx="5" fill="var(--accent-shu-soft)" />
+                <text x="264" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-shu)">不快・セクハラ危険帯</text>
+                <text x="95" y="108" text-anchor="middle" font-size="11" fill="var(--ink-muted)">語源・一般雑学圏</text>
+                <text x="192" y="226" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">話題のディープさ（タブー度） →</text>
+                <text x="16" y="112" text-anchor="middle" font-size="11" fill="var(--ink-secondary)" transform="rotate(-90 16 112)">同意・場の安心感 →</text>
                 <circle id="curve-dot-ring" cx="200" cy="70" r="13" fill="var(--accent-shu-soft)" />
                 <circle id="curve-dot" cx="200" cy="70" r="6.5" fill="var(--accent-shu)" stroke="#fff" stroke-width="2" />
               </svg>
@@ -895,17 +796,17 @@
         let label = "";
         let desc = "";
         if (state.curveTaboo < 32) {
-          label = "判定：穏やかな日常トークゾーン";
-          desc = "タブー感が薄いためリスクはほぼゼロ。排泄系の軽いあるあるやほのぼの会話がここに位置します。";
-        } else if (state.curveSafety < 45 && state.curveTaboo >= 45) {
+          label = "判定：クリーンな語源・雑学ゾーン";
+          desc = "語源トークや色彩比較・医療教養など、幅広い場で安心して話せる領域です。";
+        } else if (state.curveSafety < 48 && state.curveTaboo >= 42) {
           label = "判定：ドン引き・ハラスメント危険帯";
-          desc = "場の安心感や信頼関係が不足した状態で際どい話題を振ると、笑いではなく強い不快感・警戒心を引き起こします。";
-        } else if (state.curveSafety >= 55 && state.curveTaboo >= 32 && state.curveTaboo <= 82) {
-          label = "判定：心地よい笑いのスイートスポット";
-          desc = "「適度なタブーのくすぐり」と「誰も傷つかない安心感」が両立し、最もスマートに笑いが起きる理想領域です。";
+          desc = "同意や信頼関係が整っていない場（職場・初対面・上下関係等）でディープな性用語を持ち出すと、即座に不快感・セクハラリスクになります。";
+        } else if (state.curveSafety >= 58 && state.curveTaboo >= 32) {
+          label = "判定：同意ある親密・理解ゾーン";
+          desc = "高い信頼関係や明確な同意がある私的空間（パートナー間・親友との深い話・専門学習）であれば、有意義かつ楽しく共有できる領域です。";
         } else {
-          label = "判定：バランス要調整ゾーン";
-          desc = "かなり攻めた内容のため、親密な仲でも表現をマイルドに包む（婉曲化）か自虐に寄せると安全にウケます。";
+          label = "判定：様子見・オブラート必須ゾーン";
+          desc = "相手の反応を見ながら、直接的表現を避け学術・語源・ユーモア寄りへ包むのが無難です。";
         }
         statusBox.innerHTML = `<strong>${escapeHtml(label)}</strong>${escapeHtml(desc)}`;
       }
@@ -915,42 +816,51 @@
       return;
     }
 
-    if (state.labTab === "vector") {
+    if (state.labTab === "treadmill") {
+      const ex = TREADMILL_EXAMPLES[state.treadmillIdx];
       body.innerHTML = `
         <div class="lab-grid">
           <div class="lab-copy">
-            <h3>笑いの「攻撃ベクトル」比較</h3>
+            <h3>婉曲語のトレッドミル（言い換え進化ループ）</h3>
             <p>
-              同じユーモアでも、笑いの矢印が<strong>「自分（自虐）」</strong>に向くか、<strong>「人間共通の構造（あるある）」</strong>に向くか、<strong>「目の前の他者」</strong>に向くかで、信頼を得るか失うかが真逆になります。
+              なぜ性や身体にまつわる用語ばかり時代ごとに次々と新しい言い換えが生まれるのか？ 認知心理学者ピンカーが名付けた言語進化の法則を3事例で辿れます。
             </p>
+            <div class="dialogue-controls">
+              ${TREADMILL_EXAMPLES.map(
+                (item, i) =>
+                  `<button type="button" class="filter-pill${i === state.treadmillIdx ? " is-active" : ""}" data-tm-idx="${i}">${escapeHtml(item.label)}</button>`
+              ).join("")}
+            </div>
             <div class="lab-formula-box">
-              <strong>GOLDEN RULE OF HUMOR</strong>
-              品のある笑いは「自分」か「言葉の構造」を笑い、決して目の前の誰かの尊厳を標的にしません。
+              <strong>LINGUISTIC LAW</strong>
+              新しい婉曲語も普及するにつれ元の連想を帯びていくため、ルームランナー（トレッドミル）のように言い換えが永遠に更新されます。
             </div>
           </div>
 
           <div class="lab-stage">
-            <div class="vector-compare">
-              <div class="vector-box">
-                <h4 style="color:var(--accent-pine);">◎ 安全・好感度が高いベクトル</h4>
-                <ul>
-                  <li><strong>自分 → 自分（自虐・失敗談）</strong>：思春期の赤面失敗や勘違いをカラッと語る。</li>
-                  <li><strong>自分 → 構造・言語（言葉遊び）</strong>：すれ違い構文、語源トリビア、古典落語の機知。</li>
-                  <li><strong>自分 → 普遍あるある</strong>：健康診断や家族とテレビ観賞中の気まずさなど全員が共感できる体験。</li>
-                </ul>
-              </div>
-              <div class="vector-box">
-                <h4 style="color:var(--accent-shu);">✕ 危険・信頼を失うベクトル</h4>
-                <ul>
-                  <li><strong>自分 → 他者の容姿・私生活</strong>：相手の身体や恋愛事情を笑いものにする。</li>
-                  <li><strong>上位者 → 下位者（権力勾配）</strong>：上司や先輩が、断りにくい後輩へ性的冗談を振る。</li>
-                  <li><strong>多数派 → 特定の個人</strong>：逃げ場のないグループ内で1人を晒し上げる。</li>
-                </ul>
-              </div>
+            <div class="treadmill-steps">
+              ${ex.steps
+                .map(
+                  (st) => `
+                  <div class="treadmill-step">
+                    <span class="treadmill-step-num">${escapeHtml(st.num)}</span>
+                    <h4>${escapeHtml(st.title)}</h4>
+                    <p>${escapeHtml(st.desc)}</p>
+                  </div>
+                `
+                )
+                .join("")}
             </div>
           </div>
         </div>
       `;
+
+      body.querySelectorAll("[data-tm-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.treadmillIdx = Number(btn.getAttribute("data-tm-idx"));
+          renderLab();
+        });
+      });
     }
   }
 
@@ -994,44 +904,43 @@
      ------------------------------------------------------------------------ */
   function evaluateTpo() {
     const { partner, place, genre, style } = state.tpo;
-    let score = 68;
+    let score = 66;
 
     const partnerDelta = {
-      friend: +22,
-      colleague: -14,
-      boss: -34,
-      stranger: -28,
-      family: -8
+      partner_love: +28,
+      friend: +18,
+      colleague: -16,
+      boss: -36,
+      stranger: -30
     };
     const placeDelta = {
-      private: +12,
-      work: -32,
-      sns: -30,
-      latenight: +10
+      private: +14,
+      latenight: +10,
+      work: -34,
+      sns: -30
     };
     const genreDelta = {
-      excretion: +12,
-      wordplay: +14,
-      selfdep: +16,
       trivia: +24,
-      adult: -32
+      health: +18,
+      wordplay: +12,
+      slang: -6,
+      deep: -30
     };
     const styleDelta = {
       subtle: +14,
-      direct: -26
+      direct: -24
     };
 
     score += (partnerDelta[partner] || 0) + (placeDelta[place] || 0) + (genreDelta[genre] || 0) + (styleDelta[style] || 0);
 
-    // Hard compliance guardrails
-    if (genre === "adult" && (place === "work" || partner === "boss" || partner === "family" || place === "sns")) {
-      score = Math.min(score, 18);
+    if (genre === "deep" && (place === "work" || partner === "boss" || partner === "stranger" || place === "sns")) {
+      score = Math.min(score, 16);
     }
     if (style === "direct" && (place === "work" || place === "sns" || partner === "boss" || partner === "stranger")) {
-      score = Math.min(score, 24);
+      score = Math.min(score, 22);
     }
-    if (genre === "trivia" && style === "subtle") {
-      score = Math.max(score, 72);
+    if (partner === "partner_love" && place === "private" && (genre === "health" || genre === "deep") && style === "subtle") {
+      score = Math.max(score, 84);
     }
 
     score = Math.max(4, Math.min(98, Math.round(score)));
@@ -1039,44 +948,41 @@
     let verdictClass = "is-safe";
     let verdictLabel = "GREEN · 安全圏（場になじみやすい）";
     let meterColor = "var(--accent-pine)";
-    let title = "心地よい笑いになりやすい組み合わせです";
-    let desc = "相手との距離感・場・表現のバランスが良く、軽やかなコミュニケーションとして受け入れられやすい条件です。";
+    let title = "安心して共有しやすい組み合わせです";
+    let desc = "相手との信頼関係・場所・話題の選び方のバランスが取れており、知的な会話や親密なコミュニケーションとして成立しやすい条件です。";
 
     if (score < 40) {
       verdictClass = "is-danger";
-      verdictLabel = "RED · 厳禁・高リスク（ハラスメント／炎上危険）";
+      verdictLabel = "RED · 厳禁・高リスク（セクハラ／炎上危険）";
       meterColor = "var(--accent-shu)";
-      title = "この組み合わせは言わないのが最善です";
-      desc = "相手がNOと言いにくい関係性、または公的・記録に残る場での際どい表現です。冗談のつもりでも信頼喪失やハラスメント認定に直結する恐れがあります。";
+      title = "この組み合わせでは話題にしないのが最善です";
+      desc = "相手が断りにくい関係性や、公的・ログが残る場でのディープな性表現です。知識として持っていても、この場に出すと信頼喪失やハラスメント認定につながります。";
     } else if (score < 70) {
       verdictClass = "is-caution";
-      verdictLabel = "AMBER · 要配慮（空気とオブラートが必須）";
+      verdictLabel = "AMBER · 要配慮（相手の様子と婉曲が必須）";
       meterColor = "var(--accent-amber)";
-      title = "相手の様子を見ながら慎重に扱うべきライン";
-      desc = "ウケる可能性もありますが、受け手によっては気まずく感じる境界帯です。表現を一段マイルドにするか、語源・あるある話へ寄せるのが安全です。";
+      title = "相手の反応を見ながら慎重に調整すべきライン";
+      desc = "相手によって受け止め方が分かれる境界帯です。生々しい直接表現を避け、語源・医学知識・文化雑学のトーンに整えるのがスマートです。";
     }
 
     const tips = [];
     if (place === "work" || partner === "boss") {
-      tips.push("職場・上下関係では「愛想笑い」と「本心の歓迎」の見分けがつかないため、性的ニュアンスは完全に封印するのがプロのマナーです。");
+      tips.push("職場・上下関係では相手が愛想笑いを強いられやすいため、ディープな性用語や個人詮索は完全に封印するのが鉄則です。");
     }
     if (place === "sns") {
-      tips.push("公開SNSは文脈を切り取られて半永久的に残ります。内輪ノリはクローズドな場だけに留めましょう。");
+      tips.push("公開SNSはスクリーンショットで半永久的に残ります。R-18系の話題はゾーニング（棲み分け）を徹底しましょう。");
+    }
+    if (partner === "partner_love") {
+      tips.push("パートナー同士なら、行為の最中ではなくリラックスした普段の時間に「Iメッセージ（こうしてくれると安心する）」で話し合うと効果的です。");
     }
     if (style === "direct") {
-      tips.push("直接的な表現を「比喩・すれ違い・語源トーク」に包み直すだけで、安全性と面白さの両方が大きく向上します。");
-    }
-    if (genre === "excretion") {
-      tips.push("排泄・トイレ系は性的リスクが低い反面、食事中や会食前後だけは避けるのがエチケットです。");
-    }
-    if (genre === "adult") {
-      tips.push("大人の話題は「双方の明確な同意・親密な関係・私的空間・自虐ベース」の4条件が揃った時だけ解禁しましょう。");
+      tips.push("同じ内容でも「語源」「医学ファクト」「客観的な辞典トーン」で語るだけで、いやらしさが消え知的な会話に変わります。");
     }
     if (tips.length < 3) {
-      tips.push("笑いの矛先は他者ではなく「自分の失敗談」または「日本語の仕組み・歴史雑学」に向けると失敗しません。");
+      tips.push("実在の他人の容姿・経験人数・性的指向を話題にするのはどの場でもNG。あくまで「知識・構造・自分のこと」に留めましょう。");
     }
     if (tips.length < 3) {
-      tips.push("相手が乗ってこないと感じたら、弁解せず0.5秒で爽やかに話題を切り替える「引き際の良さ」が粋の条件です。");
+      tips.push("相手が乗り気でないサインを感じたら、弁解せず即座に別の話題へ切り替えるのが大人のスマートな引き際です。");
     }
 
     const badge = document.getElementById("tpo-verdict-badge");
@@ -1118,7 +1024,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     12-Question Cultural & Etiquette Quiz
+     12-Question Literacy & Etymology Quiz
      ------------------------------------------------------------------------ */
   function renderQuiz() {
     const container = document.getElementById("quiz-container");
@@ -1127,20 +1033,20 @@
     const total = DATA.quizQuestions.length;
     if (state.quiz.finished) {
       const s = state.quiz.score;
-      let rank = "下ネタ教養・見習い";
-      let msg = "事典の解説や年表を読み返すと、言葉遊びと歴史の奥深さがさらに見えてきます。";
+      let rank = "性リテラシー・見習い";
+      let msg = "事典の語源解説やファクトチェックを読み返すと、知っているようで知らなかった発見がたっぷりあります。";
       if (s === total) {
-        rank = "艶笑文化の人間国宝（満点！）";
-        msg = "語源・古典・心理学・令和のマナーまで完全制覇。品格とユーモアを兼ね備えた真の粋人です！";
+        rank = "性科学＆語源のグランドマスター（満点！）";
+        msg = "解剖学・ラテン語語源・予防医学・現代法規まで完全制覇！ 正確な知識と品格を兼ね備えた最高ランクです。";
       } else if (s >= 10) {
-        rank = "寄席の粋人（マスター級）";
-        msg = "歴史背景から現代コンプライアンスまで極めて高い教養をお持ちです。";
+        rank = "大人の教養マスター級";
+        msg = "俗説に惑わされず、歴史背景から医療・同意原則まで高いリテラシーをお持ちです。";
       } else if (s >= 7) {
-        rank = "深夜ラジオのハガキ職人級";
-        msg = "笑いの構造と文化への理解が深い好成績！ もう一歩で全問制覇です。";
+        rank = "語源＆カルチャー通";
+        msg = "主要ジャンルをしっかり理解しています！ 間違えた項目の辞典解説もぜひ覗いてみてください。";
       } else if (s >= 4) {
-        rank = "マナー優等生・研究員";
-        msg = "基本はしっかり押さえています。気になる項目の詳細解説もぜひ覗いてみてください。";
+        rank = "ファクトチェック研究員";
+        msg = "基礎はOK。意外な語源や医学的ファクトを押さえるとさらに一段深い教養になります。";
       }
 
       container.innerHTML = `
