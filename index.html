@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>下ネタ大百科｜SHIMONETA ATLAS — 語源・分類・構造・歴史・TPOまで徹底解説</title>
+  <meta
+    name="description"
+    content="下ネタの語源・排泄系から言葉遊び・江戸落語・婉曲表現・すれ違いコント・深夜ラジオ史・心理学・令和のセクハラ境界線まで、全54項目・構造分解ラボ・TPO安全度診断・12問クイズで体系的に解説する文化＆言語大百科。"
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://pg-darksan.github.io/shimoneta-atlas/" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="下ネタ大百科｜SHIMONETA ATLAS" />
+  <meta property="og:title" content="下ネタ大百科｜語源・分類・構造・歴史・TPOまで徹底解説" />
+  <meta
+    property="og:description"
+    content="排泄系・ダブルミーニング・古典艶笑・婉曲表現・すれ違い構文・令和のマナーまで全54項目を言語学と文化史で解き明かす知的アーカイブ。"
+  />
+  <meta property="og:url" content="https://pg-darksan.github.io/shimoneta-atlas/" />
+  <meta property="og:image" content="https://pg-darksan.github.io/shimoneta-atlas/assets/hero-editorial.jpg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">本文へスキップ</a>
+
+  <!-- ======================================================================
+       Site Header
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="下ネタ大百科 トップへ">
+        <span class="brand-seal" aria-hidden="true">笑</span>
+        <span class="brand-text">
+          <span class="brand-title">下ネタ大百科</span>
+          <span class="brand-sub">SHIMONETA ATLAS</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="主要セクションナビゲーション">
+        <a href="#overview">概論</a>
+        <a href="#categories">体系マップ</a>
+        <a href="#encyclopedia">全54項目辞典</a>
+        <a href="#structure-lab">構造ラボ</a>
+        <a href="#timeline">歴史年表</a>
+        <a href="#tpo-checker">TPO診断</a>
+        <a href="#quiz">教養クイズ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="#visitor-counter-section"
+          class="header-counter"
+          id="header-visitor-counter"
+          title="サイト累計来客数を見る"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>来客</span>
+          <span class="header-counter-num tabular" id="header-visitor-count">---</span>
+        </a>
+
+        <a
+          href="https://hisator-notebook.com/"
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          class="header-pr-pill"
+          id="header-hisator-pr"
+          title="PR広告：HisatorNotebook 公式サイトへ"
+        >
+          <picture>
+            <source srcset="./assets/hisator-logo.webp" type="image/webp" />
+            <img src="./assets/hisator-logo.png" alt="" width="20" height="20" class="header-pr-logo" decoding="async" />
+          </picture>
+          <span class="header-pr-name">HisatorNotebook</span>
+          <span class="pr-mini-badge">PR</span>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle-btn"
+          aria-label="ダークテーマに切替"
+          title="ライト／ダーク切替"
+        >
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="メニューを開く"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav">
+      <div class="mobile-nav-links">
+        <a href="#overview">概論・語源</a>
+        <a href="#categories">体系マップ</a>
+        <a href="#encyclopedia">全54項目辞典</a>
+        <a href="#structure-lab">構造分解ラボ</a>
+        <a href="#timeline">歴史年表</a>
+        <a href="#tpo-checker">TPO安全度診断</a>
+        <a href="#quiz">教養クイズ</a>
+        <a href="#visitor-counter-section">来客数カウンター</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         Hero Showcase
+         ==================================================================== -->
+    <section class="hero" id="top" aria-label="下ネタ大百科の概要と検索">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-eyebrow">JAPANESE HUMOR, LINGUISTICS &amp; CULTURAL ENCYCLOPEDIA</p>
+          <h1 class="hero-title">「下ネタ」を語源・構造・歴史・マナーからすべて読み解く大百科。</h1>
+          <p class="hero-lead">
+            排泄系の童心ユーモアから、江戸落語の艶笑話、日本語の掛詞・ダブルミーニング、現代の婉曲表現・すれ違いコント、そして令和のコンプライアンス境界線まで。「下ネタ」という人類最古の笑い文化を、言語学・心理学・文化史の視点で網羅的に解説します。
+          </p>
+
+          <div class="hero-policy-note">
+            <span>
+              <strong>編集方針：</strong>
+              本サイトは露骨な性的描写や誰かを傷つける表現を排し、語源・言葉遊び・歴史・心理学・TPOマナーとして安心して読める「教養・文化アーカイブ」として編纂しています。
+            </span>
+          </div>
+
+          <form class="hero-search-form" id="global-search-form" role="search">
+            <svg class="hero-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <label for="search-input" class="sr-only">用語・手法・歴史・心理学キーワードで全54項目を検索</label>
+            <input
+              type="search"
+              id="search-input"
+              class="hero-search-input"
+              placeholder="用語・手法・歴史で検索（例：ダブルミーニング、落語、語源、セクハラ）"
+              autocomplete="off"
+            />
+            <button type="button" class="hero-search-clear" id="search-clear-btn" aria-label="検索をクリア" hidden>✕</button>
+            <span class="hero-search-kbd" aria-hidden="true">/</span>
+          </form>
+
+          <div class="quick-tags" aria-label="注目キーワードで検索">
+            <span class="quick-tags-label">注目検索：</span>
+            <button type="button" class="quick-tag-btn" data-quick-query="語源">語源</button>
+            <button type="button" class="quick-tag-btn" data-quick-query="ダブルミーニング">ダブルミーニング</button>
+            <button type="button" class="quick-tag-btn" data-quick-query="落語">落語・古典</button>
+            <button type="button" class="quick-tag-btn" data-quick-query="排泄">排泄系</button>
+            <button type="button" class="quick-tag-btn" data-quick-query="婉曲">婉曲表現</button>
+            <button type="button" class="quick-tag-btn" data-quick-query="深夜ラジオ">深夜ラジオ</button>
+            <button type="button" class="quick-tag-btn" data-quick-query="セクハラ">セクハラとの境界</button>
+          </div>
+
+          <div class="hero-stats" aria-label="収録アーカイブ概要">
+            <div class="hero-stat">
+              <span class="hero-stat-num tabular">54</span>
+              <span class="hero-stat-label">徹底解説項目</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num tabular">8</span>
+              <span class="hero-stat-label">体系カテゴリー</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num tabular">12</span>
+              <span class="hero-stat-label">教養＆マナークイズ</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num tabular" id="hero-visitor-count">---</span>
+              <span class="hero-stat-label">累計来客数</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-visual-card">
+          <div class="hero-artwork-frame">
+            <picture>
+              <source srcset="./assets/hero-editorial.webp" type="image/webp" />
+              <img
+                src="./assets/hero-editorial.jpg"
+                alt="寄席の扇子・座布団、古典巻物、万年筆と遊び心ある吹き出しを描いた現代浮世絵風の編集イラスト"
+                width="996"
+                height="714"
+                class="hero-artwork-img"
+                fetchpriority="high"
+              />
+            </picture>
+          </div>
+          <figcaption class="hero-plate-caption">
+            <span class="hero-plate-tag">PLATE 01 · 寄席と辞典</span>
+            <span>古典話芸「下のネタ」から現代言語学までの系譜</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 1: Overview (Etymology, 3 Theories, 2x2 Matrix)
+         ==================================================================== -->
+    <section class="section" id="overview" aria-labelledby="overview-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">CHAPTER 01 · FUNDAMENTALS</p>
+          <h2 class="section-title" id="overview-heading">そもそも「下ネタ」とは何か？ 語源と笑いのメカニズム</h2>
+          <p class="section-desc">
+            普段なにげなく使う「下ネタ」という言葉には、江戸の寄席文化から続く明確な語源と、人間の脳がタブーで笑ってしまう普遍的な心理構造があります。
+          </p>
+        </div>
+
+        <div class="etymology-banner">
+          <div class="etymology-formula" aria-label="下ネタの語源構成">
+            <div class="ety-piece">
+              <span class="ety-kanji">下</span>
+              <span class="ety-reading">しも</span>
+              <span class="ety-meaning">腰から下（排泄・性）</span>
+            </div>
+            <span class="ety-op" aria-hidden="true">+</span>
+            <div class="ety-piece">
+              <span class="ety-kanji">ネタ</span>
+              <span class="ety-reading">「タネ」の倒語</span>
+              <span class="ety-meaning">落語・寄席の演目種</span>
+            </div>
+          </div>
+          <div class="etymology-copy">
+            <h3>寄席の楽屋言葉が、1980年代に全国区へ</h3>
+            <p>
+              「ネタ」は落語界で演目の「種（タネ）」を逆さ読みした業界隠語です。もともと排泄や男女の機微を扱う艶笑噺（バレ噺）を楽屋で<strong>「下のネタ」</strong>と呼んでいたのが始まりで、1980〜90年代の深夜ラジオやバラエティ番組を通じて一般に定着しました。つまり下ネタは本来「排泄・生理系」と「恋愛・艶笑系」の2大領域を内包する広い言葉です。
+            </p>
+          </div>
+        </div>
+
+        <div class="theory-grid">
+          <article class="theory-card">
+            <div class="theory-num">THEORY 01 · 解放理論</div>
+            <h3>タブーからの一時的解放（フロイト『機知』）</h3>
+            <p>
+              人間は社会生活で礼儀や規範を守るため、常に精神エネルギーを使って生理や欲望を抑圧しています。安全なユーモアがその蓋を一瞬だけ開くとき、溜まった緊張エネルギーが「笑い」として一気に解放されます。
+            </p>
+          </article>
+          <article class="theory-card">
+            <div class="theory-num">THEORY 02 · 不一致＆良性違反</div>
+            <h3>建前と本音のズレ ＋ 安全性</h3>
+            <p>
+              現代心理学の「良性違反理論」では、<strong>少し規範をはみ出している（違反）</strong>ことと、<strong>誰も傷つかず安全である（良性）</strong>ことが同時に成り立つ時だけ笑いが生まれます。安全性が欠けると不快やハラスメントに転じます。
+            </p>
+          </article>
+          <article class="theory-card">
+            <div class="theory-num">THEORY 03 · カーニバル的笑い</div>
+            <h3>権威を対等にする身体の連帯（バフチン）</h3>
+            <p>
+              どれほど偉い権力者も、腹痛や生理現象の前では一人の人間に戻ります。思想家バフチンは、身体や排泄のユーモアが格式や上下関係を一時的に解きほぐし、人々の連帯と再生を促す力を持つと論じました。
+            </p>
+          </article>
+        </div>
+
+        <div class="matrix-card">
+          <div class="matrix-head">
+            <h3>下ネタの「2軸4象限」全体マップ</h3>
+            <span class="matrix-axes-legend">横軸：排泄・生理系 ↔ 性・恋愛系 ／ 縦軸：機知・婉曲 ↔ 直接・露骨</span>
+          </div>
+          <div class="matrix-grid">
+            <div class="matrix-quadrant">
+              <span class="matrix-quadrant-tag tag-pine">象限Ⅰ：排泄系 × 機知・物語</span>
+              <h4>全年齢エンタメ・教育昇華ゾーン</h4>
+              <p>『うんこ漢字ドリル』、トイレ我慢サスペンス、モーツァルトの音楽史雑学、『放屁合戦絵巻』など。性的攻撃性がなく最も安全に共有できる領域。</p>
+            </div>
+            <div class="matrix-quadrant">
+              <span class="matrix-quadrant-tag tag-ai">象限Ⅱ：性・恋愛系 × 機知・婉曲</span>
+              <h4>江戸の「粋」・知的ダブルミーニングゾーン</h4>
+              <p>艶笑落語、江戸川柳『末摘花』、シェイクスピアの掛詞、すれ違いコントなど。直接語らず想像力に委ねる「引き算の美学」が光る領域。</p>
+            </div>
+            <div class="matrix-quadrant">
+              <span class="matrix-quadrant-tag tag-ochre">象限Ⅲ：排泄系 × 直接表現</span>
+              <h4>児童期ブーム・身内ノリゾーン</h4>
+              <p>幼児期の「うんち・おしり」大爆笑や親しい友人同士の気さくなバカ話。食事中やフォーマルな場さえ避ければ大きなトラブルになりにくい。</p>
+            </div>
+            <div class="matrix-quadrant">
+              <span class="matrix-quadrant-tag tag-shu">象限Ⅳ：性・恋愛系 × 直接・露骨</span>
+              <h4>高リスク・ハラスメント警戒ゾーン</h4>
+              <p>ひねりや同意を欠いた直接的な性的発言。職場・上下関係・初対面・公開SNSでは笑いにならず、セクハラ認定や信頼失墜に直結する厳禁領域。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 2: 8 Categories Taxonomy Map
+         ==================================================================== -->
+    <section class="section section-alt" id="categories" aria-labelledby="categories-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">CHAPTER 02 · TAXONOMY</p>
+          <h2 class="section-title" id="categories-heading">下ネタの完全8分類マップ</h2>
+          <p class="section-desc">
+            古今東西のあらゆる下ネタ・艶笑表現・関連理論を8つのカテゴリーに体系化しました。カードをクリックすると下の全54項目辞典をその分野で絞り込めます。
+          </p>
+        </div>
+
+        <div class="category-grid" id="category-overview-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 3: 54-Entry Interactive Encyclopedia
+         ==================================================================== -->
+    <section class="section" id="encyclopedia" aria-labelledby="encyclopedia-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">CHAPTER 03 · COMPLETE ARCHIVE</p>
+          <h2 class="section-title" id="encyclopedia-heading">全54項目「下ネタ大百科」徹底解説辞典</h2>
+          <p class="section-desc">
+            カテゴリー・安全度レベル・時代・キーワードで瞬時に絞り込み可能。各項目をクリックすると「笑える構造・歴史的背景・健全な具体例・TPO判定」の詳細解説モーダルが開きます。
+          </p>
+        </div>
+
+        <div class="filter-panel">
+          <div>
+            <div class="filter-group-label">カテゴリーで絞り込み</div>
+            <div class="filter-pills" id="category-filter-pills" role="group" aria-label="カテゴリーフィルター"></div>
+          </div>
+
+          <div class="filter-secondary-row">
+            <div class="filter-select-wrap">
+              <label for="filter-level">安全度・種別レベル</label>
+              <select id="filter-level" class="filter-select">
+                <option value="all">すべてのレベル</option>
+                <option value="level-1">Lv.1 全年齢・ライト</option>
+                <option value="level-academic">学術・歴史・実務理論</option>
+                <option value="level-2">Lv.2 友人・エンタメ向け</option>
+                <option value="level-3">Lv.3 大人・深夜帯カルチャー</option>
+              </select>
+            </div>
+
+            <div class="filter-select-wrap">
+              <label for="filter-era">時代・ルーツ</label>
+              <select id="filter-era" class="filter-select">
+                <option value="all">すべての時代</option>
+                <option value="ancient-edo">古代〜江戸・西洋古典</option>
+                <option value="modern-showa">明治〜昭和カルチャー</option>
+                <option value="heisei-reiwa">平成〜令和・ネット時代</option>
+                <option value="universal">人類普遍・心理／言語理論</option>
+              </select>
+            </div>
+
+            <div class="filter-select-wrap">
+              <label for="filter-sort">並び順</label>
+              <select id="filter-sort" class="filter-select">
+                <option value="default">体系順（No.01〜54）</option>
+                <option value="mild">マイルド・安全度順</option>
+                <option value="era">歴史・時代順</option>
+                <option value="kana">五十音順</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <div class="results-summary" id="results-summary">全 54 項目中 <strong>54</strong> 項目を表示中</div>
+          <button type="button" class="btn btn-ghost" id="reset-filters-btn" hidden>絞り込みをリセット</button>
+        </div>
+
+        <div class="entries-grid" id="entries-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Sponsor Banner: HisatorNotebook (PR)
+         ==================================================================== -->
+    <aside class="sponsor-section" id="hisator-pr-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-banner">
+          <div class="sponsor-logo-wrap">
+            <picture>
+              <source srcset="./assets/hisator-logo.webp" type="image/webp" />
+              <img
+                class="sponsor-logo"
+                src="./assets/hisator-logo.png"
+                width="68"
+                height="68"
+                alt="HisatorNotebook 公式アプリアイコン"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <span class="sponsor-pr-badge">PR · 広告</span>
+          </div>
+
+          <div>
+            <p class="sponsor-eyebrow">ALL-IN-ONE AI WORKSPACE · Windows / Android</p>
+            <h2 class="sponsor-title">語源メモ・コント企画・読書ノートからAIリサーチまで、知的探求を1つのノートに。</h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、階層マインドマップ・自由ノート・PDF直接書き込み・Office / Markdown編集・広告非表示の集中動画プレイヤー・3大AI（ChatGPT / Gemini / Claude）＆3大 AI CLI 連携を一つにまとめた Windows / Android 向けオールインワン・ワークスペース。言葉遊びのネタ帳や文化史リサーチの整理にも活躍します。
+            </p>
+            <ul class="sponsor-features">
+              <li>階層マインドマップ ＆ 全体ミニマップ</li>
+              <li>広告なしの集中動画プレイヤー</li>
+              <li>2分割・4画面分割ワークスペース</li>
+              <li>PDF / Office / Markdown 直接編集</li>
+              <li>3大AI ＆ 3大 AI CLI 統合</li>
+            </ul>
+          </div>
+
+          <div class="sponsor-cta">
+            <a
+              class="btn btn-primary"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android 8.0+ · 30言語対応</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         Section 4: Structure Analyzer Lab (5 Interactive Engines)
+         ==================================================================== -->
+    <section class="section" id="structure-lab" aria-labelledby="lab-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">CHAPTER 04 · INTERACTIVE STRUCTURE LAB</p>
+          <h2 class="section-title" id="lab-heading">下ネタ構造アナライザー（笑いの5大エンジン分解ラボ）</h2>
+          <p class="section-desc">
+            「なぜ同じテーマでも爆笑になる場合とドン引きになる場合があるのか？」を、スライダーや対話シミュレーター・座標マップを動かしながら直感的に分解・実験できます。
+          </p>
+        </div>
+
+        <div class="lab-shell">
+          <div class="lab-tabs" role="tablist" aria-label="構造ラボ切替タブ">
+            <button type="button" role="tab" class="lab-tab is-active" data-lab-tab="double" aria-selected="true">① オブラート度スライダー</button>
+            <button type="button" role="tab" class="lab-tab" data-lab-tab="dialogue" aria-selected="false">② すれ違い構文実験</button>
+            <button type="button" role="tab" class="lab-tab" data-lab-tab="treadmill" aria-selected="false">③ 婉曲語トレッドミル</button>
+            <button type="button" role="tab" class="lab-tab" data-lab-tab="curve" aria-selected="false">④ 良性違反マップ</button>
+            <button type="button" role="tab" class="lab-tab" data-lab-tab="vector" aria-selected="false">⑤ 攻撃ベクトル比較</button>
+          </div>
+          <div class="lab-body" id="lab-body" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 5: Historical Timeline
+         ==================================================================== -->
+    <section class="section section-alt" id="timeline" aria-labelledby="timeline-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">CHAPTER 05 · CULTURAL HISTORY</p>
+          <h2 class="section-title" id="timeline-heading">艶笑とタブーの1300年史（古事記〜令和コンプライアンス時代）</h2>
+          <p class="section-desc">
+            何が「おおらかな笑い」とされ、何が「タブー」とされるかは時代とともに大きく揺れ動いてきました。日本と世界の文化変遷を8つの時代で辿ります。
+          </p>
+        </div>
+
+        <div class="timeline-list" id="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 6: TPO Safety Diagnostic Simulator & 6 Principles
+         ==================================================================== -->
+    <section class="section" id="tpo-checker" aria-labelledby="tpo-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">CHAPTER 06 · TPO &amp; COMPLIANCE SIMULATOR</p>
+          <h2 class="section-title" id="tpo-heading">TPO・安全度診断シミュレーター（それ、今言っていい？）</h2>
+          <p class="section-desc">
+            相手・場所・ネタの系統・表現方法の4条件を選ぶと、安全度スコアとハラスメント／炎上リスク、よりスマートな言い換えアドバイスをリアルタイム診断します。
+          </p>
+        </div>
+
+        <div class="tpo-layout">
+          <div class="tpo-form-card">
+            <div class="tpo-field">
+              <span class="tpo-field-label">1. 相手との関係性</span>
+              <div class="tpo-options" role="group" aria-label="相手との関係性">
+                <button type="button" class="tpo-opt-btn is-selected" data-tpo-group="partner" data-tpo-val="friend">気心の知れた親友</button>
+                <button type="button" class="tpo-opt-btn" data-tpo-group="partner" data-tpo-val="colleague">職場の同僚</button>
+                <button type="button" class="tpo-opt-btn" data-tpo-group="partner" data-tpo-val="boss">上司・部下・取引先</button>
+                <button type="button" class="tpo-opt-btn" data-tpo-group="partner" data-tpo-val="stranger">初対面・合コン</button>
+                <button type="button" class="tpo-opt-btn" data-tpo-group="partner" data-tpo-val="family">家族・子ども</button>
+              </div>
+            </div>
+
+            <div class="tpo-field">
+              <span class="tpo-field-label">2. シチュエーション（場）</span>
+              <div class="tpo-options" role="group" aria-label="シチュエーション">
+                <button type="button" class="tpo-opt-btn is-selected" data-tpo-group="place" data-tpo-val="private">少人数の私的飲み会</button>
+                <button type="button" class="tpo-opt-btn" data-tpo-group="place" data-tpo-val="latenight">深夜雑談・ラジオ投稿</button>
+                <button type="button" class="tpo-opt-btn" data-tpo-group="place" data-tpo-val="work">職場・学校・会議</button>
+                <button type="button" class="tpo-opt-btn" data-tpo-group="place" data-tpo-val="sns">公開SNS・大人数チャット</button>
+              </div>
+            </div>
+
+            <div class="tpo-field">
+              <span class="tpo-field-label">3. ネタの系統</span>
+              <div class="tpo-options" role="group" aria-label="ネタの系統">
+                <button type="button" class="tpo-opt-btn" data-tpo-group="genre" data-tpo-val="trivia">語源・歴史・言語雑学</button>
+                <button type="button" class="tpo-opt-btn is-selected" data-tpo-group="genre" data-tpo-val="wordplay">言葉遊び・すれ違い</button>
+                <button type="button" class="tpo-opt-btn" data-tpo-group="genre" data-tpo-val="selfdep">自虐・過去の失敗談</button>
+                <button type="button" class="tpo-opt-btn" data-tpo-group="genre" data-tpo-val="excretion">排泄・トイレあるある</button>
+                <button type="button" class="tpo-opt-btn" data-tpo-group="genre" data-tpo-val="adult">性的ニュアンスを含む話</button>
+              </div>
+            </div>
+
+            <div class="tpo-field">
+              <span class="tpo-field-label">4. 表現スタイル</span>
+              <div class="tpo-options" role="group" aria-label="表現スタイル">
+                <button type="button" class="tpo-opt-btn is-selected" data-tpo-group="style" data-tpo-val="subtle">婉曲・比喩・オブラートあり</button>
+                <button type="button" class="tpo-opt-btn" data-tpo-group="style" data-tpo-val="direct">直接的・露骨</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tpo-result-card" aria-live="polite">
+            <span class="tpo-verdict-badge is-safe" id="tpo-verdict-badge">GREEN · 安全圏</span>
+            <div class="tpo-score-row">
+              <span style="font-size:13px;font-weight:700;color:var(--ink-muted);">TPO安全度スコア</span>
+              <div>
+                <span class="tpo-score-big" id="tpo-score-num">88</span>
+                <span style="font-size:14px;color:var(--ink-muted);"> / 100</span>
+              </div>
+            </div>
+            <div class="tpo-meter-track">
+              <div class="tpo-meter-fill" id="tpo-meter-fill" style="width:88%;background:var(--accent-pine);"></div>
+            </div>
+            <h3 class="tpo-advice-title" id="tpo-advice-title">診断結果</h3>
+            <p class="tpo-advice-text" id="tpo-advice-text"></p>
+            <ul class="tpo-tips-list" id="tpo-tips-list"></ul>
+          </div>
+        </div>
+
+        <div class="principles-grid" aria-label="令和の品あるユーモア6原則">
+          <div class="principle-card">
+            <span class="principle-num">RULE 01</span>
+            <h4>公私の厳格な分離</h4>
+            <p>職場・学校・取引先・公開SNSなど逃げ場のない公的空間では、性的ニュアンスを完全に切り離すのが鉄則です。</p>
+          </div>
+          <div class="principle-card">
+            <span class="principle-num">RULE 02</span>
+            <h4>攻撃ベクトルは「自分」か「構造」へ</h4>
+            <p>他者の容姿・属性・恋愛事情をイジるのではなく、自分の失敗談や日本語の言葉遊びで笑いを生みます。</p>
+          </div>
+          <div class="principle-card">
+            <span class="principle-num">RULE 03</span>
+            <h4>オブラート（機知）を忘れない</h4>
+            <p>露骨な直球はただの野暮。江戸落語のように比喩と余白で想像させるほど品位と面白さが上がります。</p>
+          </div>
+          <div class="principle-card">
+            <span class="principle-num">RULE 04</span>
+            <h4>権力勾配を自覚する</h4>
+            <p>上司・先輩など立場が上の側からの冗談は、相手が愛想笑いを強いられやすくハラスメントに直結します。</p>
+          </div>
+          <div class="principle-card">
+            <span class="principle-num">RULE 05</span>
+            <h4>「受け手基準」で考える</h4>
+            <p>「冗談のつもり」「悪気はなかった」は免罪符になりません。相手が心地よいかの一点がすべての判断基準です。</p>
+          </div>
+          <div class="principle-card">
+            <span class="principle-num">RULE 06</span>
+            <h4>0.5秒の潔い引き際</h4>
+            <p>相手の反応が薄いと感じたら、言い訳や連投をせず即座に爽やかな話題へ切り替えるのが「粋」な大人の対応です。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 7: 12-Question Cultural & Etiquette Quiz
+         ==================================================================== -->
+    <section class="section section-alt" id="quiz" aria-labelledby="quiz-heading">
+      <div class="container">
+        <div class="section-header" style="margin-left:auto;margin-right:auto;text-align:center;">
+          <p class="section-kicker">CHAPTER 07 · LITERACY QUIZ</p>
+          <h2 class="section-title" id="quiz-heading">下ネタ教養・語源・マナークイズ（全12問）</h2>
+          <p class="section-desc">
+            語源・古典文学・音楽史・心理学・令和のコンプライアンスまで、全12問であなたの「艶笑文化リテラシー」を検定します。
+          </p>
+        </div>
+
+        <div class="quiz-card" id="quiz-container"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 8: Live Visitor Counter Dashboard
+         ==================================================================== -->
+    <section class="vc-section" id="visitor-counter-section" aria-labelledby="vc-heading">
+      <div class="container">
+        <div class="vc-card">
+          <div class="vc-top">
+            <div class="vc-title-wrap">
+              <h2 id="vc-heading">来客数カウンター（リアルタイム集計）</h2>
+              <p>GitHub Pages 上の公開カウントAPIにより、全訪問者の累計・本日来客数（JST）を記録しています。</p>
+            </div>
+            <div class="vc-status-pill">
+              <span class="vc-status-dot" id="vc-status-dot" aria-hidden="true"></span>
+              <span id="vc-status-note">集計サーバーへ接続中...</span>
+            </div>
+          </div>
+
+          <div class="vc-metrics">
+            <div class="vc-metric-box">
+              <div class="vc-metric-label">
+                <span>サイト累計来客数</span>
+                <span class="tabular">TOTAL</span>
+              </div>
+              <div class="vc-metric-num is-accent" id="footer-visitor-count">---</div>
+              <div class="vc-metric-sub">公開以来の全訪問者セッション合計</div>
+            </div>
+
+            <div class="vc-metric-box">
+              <div class="vc-metric-label">
+                <span>本日の来客数</span>
+                <span class="tabular" id="vc-jst-date">JST</span>
+              </div>
+              <div class="vc-metric-num" id="today-visitor-count">---</div>
+              <div class="vc-metric-sub">日本標準時（JST）0時リセット集計</div>
+            </div>
+
+            <div class="vc-metric-box">
+              <div class="vc-metric-label">
+                <span>あなたの訪問回数</span>
+                <span class="tabular">LOCAL</span>
+              </div>
+              <div class="vc-metric-num" id="personal-visit-count">1</div>
+              <div class="vc-metric-sub">このブラウザからの累計来訪回数</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Footer
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand">
+            <span class="brand-seal" aria-hidden="true">笑</span>
+            <span class="brand-text">
+              <span class="brand-title">下ネタ大百科</span>
+              <span class="brand-sub">SHIMONETA ATLAS</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc">
+            排泄系ユーモア・言葉遊び・古典落語・婉曲表現・すれ違いコント・心理学・現代コンプライアンスまで、「下ネタ」という人類の笑い文化を品位と知性をもって体系化した静的Webアーカイブです。
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>コンテンツ</h3>
+          <ul class="footer-links">
+            <li><a href="#overview">語源と笑いの3大理論</a></li>
+            <li><a href="#categories">完全8分類マップ</a></li>
+            <li><a href="#encyclopedia">全54項目・詳細解説辞典</a></li>
+            <li><a href="#structure-lab">構造アナライザーラボ</a></li>
+            <li><a href="#timeline">艶笑とタブーの1300年史</a></li>
+            <li><a href="#tpo-checker">TPO安全度診断</a></li>
+            <li><a href="#quiz">教養＆マナークイズ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>スポンサー（PR）</h3>
+          <a
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            class="footer-pr-card"
+            id="footer-hisator-pr"
+          >
+            <picture>
+              <source srcset="./assets/hisator-logo.webp" type="image/webp" />
+              <img src="./assets/hisator-logo.png" alt="HisatorNotebook アイコン" width="40" height="40" loading="lazy" />
+            </picture>
+            <span>
+              <span class="footer-pr-card-title">HisatorNotebook [PR] ↗</span>
+              <span class="footer-pr-card-sub">マインドマップ・自由ノート・3大AI統合ワークスペース</span>
+            </span>
+          </a>
+          <ul class="footer-links" style="margin-top:14px;">
+            <li>
+              <a href="https://github.com/PG-Darksan/shimoneta-atlas" target="_blank" rel="noopener noreferrer">
+                GitHub リポジトリ（PG-Darksan/shimoneta-atlas） ↗
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 下ネタ大百科（SHIMONETA ATLAS）— Cultural &amp; Linguistic Humor Archive</span>
+        <span>Hosted on GitHub Pages · No Tracking Cookies</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Accessible Entry Detail Modal
+       ====================================================================== -->
+  <div
+    class="modal-backdrop"
+    id="entry-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges">
+            <span class="entry-id" id="modal-code">No.01</span>
+            <span class="level-badge level-1" id="modal-level">Lv.1</span>
+            <span class="entry-cat-chip" id="modal-category">カテゴリー</span>
+            <span class="entry-id" id="modal-era">時代</span>
+          </div>
+          <h3 class="modal-title" id="modal-title">項目タイトル</h3>
+          <p class="modal-reading" id="modal-reading">よみがな</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="詳細モーダルを閉じる">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-section">
+          <h4>概要・定義</h4>
+          <p id="modal-summary"></p>
+        </div>
+
+        <div class="modal-section">
+          <h4>なぜ笑えるのか？（構造・言語・心理メカニズム）</h4>
+          <p id="modal-mechanism"></p>
+        </div>
+
+        <div class="modal-section">
+          <h4>語源・歴史的背景・トリビア</h4>
+          <p id="modal-history"></p>
+        </div>
+
+        <div class="modal-section">
+          <h4>健全な具体例・表現パターン</h4>
+          <div class="modal-example-box" id="modal-example"></div>
+        </div>
+
+        <div class="modal-section">
+          <h4>TPO・使用上のガイドライン</h4>
+          <div class="modal-tpo-grid">
+            <div class="modal-tpo-cell is-ok">
+              <strong>◎ 通じやすい場</strong>
+              <span id="modal-tpo-ok"></span>
+            </div>
+            <div class="modal-tpo-cell is-warn">
+              <strong>△ 配慮ポイント</strong>
+              <span id="modal-tpo-warn"></span>
+            </div>
+            <div class="modal-tpo-cell is-ng">
+              <strong>✕ 避けるべき場</strong>
+              <span id="modal-tpo-ng"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h4>関連項目へジャンプ</h4>
+          <div class="modal-related" id="modal-related"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="modal-prev-btn">← 前の項目</button>
+        <span style="font-size:12px;color:var(--ink-muted);">← / → キーで移動 · Escで閉じる</span>
+        <button type="button" class="btn btn-secondary" id="modal-next-btn">次の項目 →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./counter.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
