@@ -294,7 +294,7 @@
       grid.innerHTML = `
         <div class="empty-state">
           <h3>一致する用語・項目が見つかりませんでした</h3>
-          <p>検索キーワードを変えるか、絞り込み条件をリセットして全${DATA.entries.length}項目をご覧ください。</p>
+          <p>検索キーワードを変えるか、絞り込みをリセットして全${DATA.entries.length}項目を表示</p>
           <button type="button" class="btn btn-secondary" id="empty-reset-btn">絞り込みをリセット</button>
         </div>
       `;
