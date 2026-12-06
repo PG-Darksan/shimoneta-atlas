@@ -2,7 +2,7 @@
 
 Gスポット・クリトリス・ポルチオ・潮吹きなどの身体と性感帯から、クンニリングス・フェラチオ・69・江戸四十八手・オナニーの語源、S/M・BDSM・NTR・パイパン等の俗語、避妊・性感染症（STI）・AVと現実のギャップまで、**全62項目**を辞典・語源学・性科学の客観的視点で解説する静的Webサイトです。
 
-- **公開URL（GitHub Pages）**: https://pg-darksan.github.io/shimoneta-atlas/
+- **公開URL（GitHub Pages）**: https://shimoneta-atlas.hisator-notebook.com/
 - **スポンサー（PR）**: [HisatorNotebook](https://hisator-notebook.com/)
 
 ## 主なコンテンツ・機能
